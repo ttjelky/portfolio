@@ -32,6 +32,7 @@ import worldlogLanding from '../assets/projects/worldlog/landing.jpg';
 import worldlogWorlds from '../assets/projects/worldlog/worlds.jpg';
 import worldlogWorld from '../assets/projects/worldlog/world.jpg';
 import worldlogWiki from '../assets/projects/worldlog/wiki.jpg';
+import worldlogGraph from '../assets/projects/worldlog/graph.jpg';
 import worldlogMLanding from '../assets/projects/worldlog/m-landing.jpg';
 
 import britvaGallery from '../assets/projects/britva/gallery.jpg';
@@ -94,6 +95,7 @@ export interface Project {
   role: L;
   period: L;
   status: L;
+  inDev?: boolean;
   award?: L;
   stack: string[];
   team?: { name: string; url: string }[];
@@ -395,7 +397,8 @@ export const PROJECTS: Project[] = [
       en: 'Idea · 90% of the code · design, logo and identity · leading a teammate',
     },
     period: { uk: 'Серпень 2026 — зараз', en: 'Aug 2026 — now' },
-    status: { uk: 'У розробці', en: 'In progress' },
+    status: { uk: 'У розробці', en: 'In development' },
+    inDev: true,
     stack: ['Django 6', 'Django REST Framework', 'SimpleJWT', 'React 19', 'React Router 7', 'MUI', 'TanStack Query', 'D3', 'PostgreSQL'],
     team: [TEAM.dergo],
     links: { github: 'https://github.com/ttjelky/Worldlog' },
@@ -438,10 +441,13 @@ export const PROJECTS: Project[] = [
     gallery: [
       [{ src: worldlogLanding, alt: { uk: 'Лендинг WorldLog', en: 'WorldLog landing page' } }],
       [
-        { src: worldlogWorld, alt: { uk: 'Сторінка світу з картками розділів', en: 'World page with section cards' } },
-        { src: worldlogWiki, alt: { uk: 'Вікі, прогрес і граф зв’язків', en: 'Wiki, progress and relationship graph' } },
+        { src: worldlogWorld, alt: { uk: 'Паспорт світу та картки розділів', en: 'World passport and section cards' } },
+        { src: worldlogWorlds, alt: { uk: 'Список світів', en: 'List of worlds' } },
       ],
-      [{ src: worldlogWorlds, alt: { uk: 'Список світів', en: 'List of worlds' } }],
+      [
+        { src: worldlogWiki, alt: { uk: 'Книга вікі зі змістом', en: 'Wiki book with table of contents' } },
+        { src: worldlogGraph, alt: { uk: 'Інтерактивний граф зв’язків на D3', en: 'Interactive D3 relationship graph' } },
+      ],
     ],
   },
   {

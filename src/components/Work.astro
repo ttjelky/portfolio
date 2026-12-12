@@ -42,7 +42,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <div class="work__meta" data-reveal>
                 <p class="work__role">{p.role[lang]}</p>
                 <p class="label">{p.period[lang]}</p>
-                {p.award ? <p class="work__award">{p.award[lang]}</p> : <span />}
+                {p.award ? (
+                  <p class="work__award">{p.award[lang]}</p>
+                ) : p.inDev ? (
+                  <p class="work__award">{ui.work.inDev[lang]}</p>
+                ) : (
+                  <span />
+                )}
                 <span class="link work__open">
                   {ui.work.open[lang]} <span class="arrow" aria-hidden="true">→</span>
                 </span>

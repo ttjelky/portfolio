@@ -72,7 +72,7 @@ export const ui = {
       en: 'Products I came up with, designed and built — on my own or leading a team.',
     },
     open: { uk: 'Відкрити кейс', en: 'Open case study' },
-    inDev: { uk: 'У розробці', en: 'In progress' },
+    inDev: { uk: 'У розробці', en: 'In development' },
   },
 
   services: {
