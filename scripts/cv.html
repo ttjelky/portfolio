@@ -9,7 +9,7 @@
       @page { size: A4; margin: 0; }
       * { box-sizing: border-box; }
       html, body { margin: 0; }
-      body { width: 210mm; padding: 12mm 14mm 10mm; font-family: 'Inter Tight', sans-serif; font-size: 8.8pt; line-height: 1.38; color: #0d0d0c; background: #fff; }
+      body { width: 210mm; padding: 10mm 14mm 7mm; font-family: 'Inter Tight', sans-serif; font-size: 8.8pt; line-height: 1.34; color: #0d0d0c; background: #fff; }
       a { color: inherit; text-decoration: none; }
       header { display: grid; grid-template-columns: 1fr auto; gap: 6mm; padding-bottom: 4.5mm; border-bottom: 1.5pt solid #0d0d0c; }
       h1 { margin: 0; font-weight: 600; font-size: 26pt; letter-spacing: -0.055em; line-height: 1; }
@@ -18,9 +18,9 @@
       .contacts b { font-weight: 600; }
       .accent { color: #0b0b0b; }
       .summary { margin: 3.5mm 0 0; font-size: 9.6pt; line-height: 1.45; }
-      h2 { margin: 4mm 0 1mm; font-weight: 700; font-size: 8.6pt; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 2.5mm; }
+      h2 { margin: 3.2mm 0 0.8mm; font-weight: 700; font-size: 8.6pt; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 2.5mm; }
       h2::before { content: ''; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #0b0b0b; }
-      .item { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding: 1.6mm 0; border-top: 0.5pt solid #d8d6cf; break-inside: avoid; }
+      .item { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding: 1.3mm 0; border-top: 0.5pt solid #d8d6cf; break-inside: avoid; }
       .item:first-of-type { border-top: 0; }
       .when { color: #64625b; font-size: 8.6pt; }
       .item h3 { margin: 0; font-size: 10.4pt; font-weight: 700; }
@@ -29,10 +29,11 @@
       .item .meta { margin-top: 1mm; font-size: 8.4pt; color: #64625b; }
       .award { display: inline-block; margin-top: 1.2mm; padding: 0.4mm 2mm; border-radius: 2mm; background: #c6f135; font-size: 8.4pt; font-weight: 600; }
       .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
-      .skills div { display: grid; grid-template-columns: 24mm 1fr; padding: 1mm 0; border-top: 0.5pt solid #d8d6cf; }
+      .skills div { display: grid; grid-template-columns: 24mm 1fr; padding: 0.8mm 0; border-top: 0.5pt solid #d8d6cf; }
       .skills div:first-child { border-top: 0; }
       .skills b { font-weight: 600; }
-      footer { margin-top: 4mm; font-size: 8pt; color: #64625b; }
+      .cert { text-decoration: underline; text-underline-offset: 2px; }
+      footer { margin-top: 2.5mm; font-size: 8pt; color: #64625b; }
       [data-lang] { display: none; }
       body.uk [data-lang='uk'], body.en [data-lang='en'] { display: revert; }
     </style>
@@ -66,6 +67,7 @@
           <h3>Clarity <span>— AI-рада для складних рішень</span></h3>
           <p>Кілька AI-учасників обговорюють питання, модератор зводить аргументи в рішення, AI Devil перевіряє його. Рушій дебатів — стан-машина на Django; 9 провайдерів моделей, пошук у вебі, вкладення, журнал рішень, UA/EN.</p>
           <p class="meta">Ідея, логотип, увесь код і архітектура, фінальний дизайн · Django, DRF, React 19, PostgreSQL, Docker · 450+ тестів бекенду</p>
+          <span class="award">1-ше місце серед 20 команд на Tech Youth Mentorship Program</span>
         </div>
       </div>
       <div class="item">
@@ -115,6 +117,7 @@
         <div>
           <h2>Нагороди й освіта</h2>
           <div class="skills">
+            <div><b>2026</b><span>1-ше місце, Tech Youth Mentorship Program (БФ «Star for Life Ukraine») — <a class="cert" href="https://ttjelky.github.io/portfolio/uk/work/clarity/">сертифікат</a></span></div>
             <div><b>2026</b><span>3-тє місце, Всеукраїнський командний турнір з програмування (БФ «Star for Life Ukraine», МАН)</span></div>
             <div><b>Олімпіади</b><span>багаторічний призер олімпіад з математики та англійської мови</span></div>
             <div><b>Курси</b><span>OpenAI Academy: AI Foundations, Applied AI Foundations, Agents and Workflow</span></div>
@@ -153,6 +156,7 @@
           <h3>Clarity <span>— an AI council for hard decisions</span></h3>
           <p>Several AI participants debate a question, a moderator turns the arguments into a decision, and an AI Devil stress-tests it. The debate engine is a Django state machine; 9 model providers, web search, attachments, a decision journal, UA/EN.</p>
           <p class="meta">Idea, logo, all of the code and architecture, final design · Django, DRF, React 19, PostgreSQL, Docker · 450+ backend tests</p>
+          <span class="award">1st place out of 20 teams at the Tech Youth Mentorship Program</span>
         </div>
       </div>
       <div class="item">
@@ -202,6 +206,7 @@
         <div>
           <h2>Awards & education</h2>
           <div class="skills">
+            <div><b>2026</b><span>1st place, Tech Youth Mentorship Program (Star for Life Ukraine) — <a class="cert" href="https://ttjelky.github.io/portfolio/en/work/clarity/">certificate</a></span></div>
             <div><b>2026</b><span>3rd place, All-Ukrainian Team Programming Tournament (Star for Life Ukraine, Junior Academy of Sciences)</span></div>
             <div><b>Olympiads</b><span>prize winner in maths and English, year after year</span></div>
             <div><b>Courses</b><span>OpenAI Academy: AI Foundations, Applied AI Foundations, Agents and Workflow</span></div>

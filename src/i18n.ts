@@ -207,6 +207,5 @@ export const ui = {
     screens: { uk: 'Екрани', en: 'Screens' },
     next: { uk: 'Наступний проєкт', en: 'Next project' },
     concept: { uk: 'Концепт', en: 'Concept' },
-    certificate: { uk: 'Переглянути сертифікат', en: 'View certificate' },
   },
 };

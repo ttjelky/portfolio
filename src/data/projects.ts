@@ -66,6 +66,8 @@ import glazeMBooking from '../assets/projects/glaze/m-booking.jpg';
 
 // Сертифікати
 import clarityCert from '../assets/certificates/mentorship-clarity.png';
+import sflCert from '../assets/certificates/tech-camp-3rd.png';
+import manCert from '../assets/certificates/tech-camp-man.png';
 
 // Логотипи продуктів (з їхніх репозиторіїв)
 import clarityLogo from '../assets/logos/clarity.svg';
@@ -100,8 +102,8 @@ export interface Project {
   status: L;
   inDev?: boolean;
   award?: L;
-  /** Сертифікат за нагороду — відкривається з плашки нагороди. */
-  certificate?: { src: ImageMetadata; alt: L };
+  /** Документи за нагороду — кнопки в плашці нагороди. */
+  certificates?: { src: ImageMetadata; label: L; alt: L }[];
   /** Тимчасове повідомлення: після `until` зникає саме, а до того замінює статус. */
   notice?: { until: string; status: L; text: L };
   stack: string[];
@@ -124,6 +126,8 @@ const TOURNAMENT_FINAL: L = {
   uk: '3-тє місце у фіналі Всеукраїнського командного турніру з програмування 2026',
   en: '3rd place at the All-Ukrainian Team Programming Tournament 2026 final',
 };
+
+const VIEW_CERTIFICATE: L = { uk: 'Переглянути сертифікат', en: 'View certificate' };
 
 export const PROJECTS: Project[] = [
   {
@@ -162,13 +166,16 @@ export const PROJECTS: Project[] = [
       uk: '1-ше місце серед 20 команд на Tech Youth Mentorship Program від Star for Life Ukraine',
       en: '1st place out of 20 teams at the Tech Youth Mentorship Program by Star for Life Ukraine',
     },
-    certificate: {
-      src: clarityCert,
-      alt: {
-        uk: 'Сертифікат Star for Life Ukraine за перемогу Clarity у Tech Youth Mentorship Program',
-        en: 'Star for Life Ukraine certificate for Clarity winning the Tech Youth Mentorship Program',
+    certificates: [
+      {
+        src: clarityCert,
+        label: VIEW_CERTIFICATE,
+        alt: {
+          uk: 'Сертифікат Star for Life Ukraine за перемогу Clarity у Tech Youth Mentorship Program',
+          en: 'Star for Life Ukraine certificate for Clarity winning the Tech Youth Mentorship Program',
+        },
       },
-    },
+    ],
     stack: ['Django 6', 'Django REST Framework', 'React 19', 'Vite', 'React Router', 'PostgreSQL', 'Docker', 'nginx', 'LLM APIs'],
     links: { live: 'https://clarity-three-xi.vercel.app/', github: 'https://github.com/team2-Vought/Clarity' },
     highlights: [
@@ -328,6 +335,24 @@ export const PROJECTS: Project[] = [
     period: { uk: 'Липень 2026 · 5 днів', en: 'July 2026 · 5 days' },
     status: { uk: 'Розвивається після турніру', en: 'Evolving after the tournament' },
     award: TOURNAMENT_FINAL,
+    certificates: [
+      {
+        src: sflCert,
+        label: VIEW_CERTIFICATE,
+        alt: {
+          uk: 'Сертифікат Star for Life Ukraine за 3-тє місце у Всеукраїнському командному турнірі з програмування 2026',
+          en: 'Star for Life Ukraine certificate for 3rd place at the All-Ukrainian Team Programming Tournament 2026',
+        },
+      },
+      {
+        src: manCert,
+        label: { uk: 'Переглянути грамоту МАН', en: 'View Junior Academy diploma' },
+        alt: {
+          uk: 'Грамота Малої академії наук України за III місце у Всеукраїнському командному турнірі з програмування',
+          en: 'Junior Academy of Sciences of Ukraine diploma for 3rd place at the All-Ukrainian Team Programming Tournament',
+        },
+      },
+    ],
     stack: ['Django 6', 'Django REST Framework', 'Django Channels', 'PostGIS', 'Redis', 'React 19', 'Leaflet', 'Docker'],
     team: [TEAM.artem, TEAM.dergo],
     links: { github: 'https://github.com/ttjelky/Scalaris' },

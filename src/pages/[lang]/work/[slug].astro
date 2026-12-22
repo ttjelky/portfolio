@@ -22,7 +22,9 @@ const index = PROJECTS.indexOf(p);
 const next = PROJECTS[(index + 1) % PROJECTS.length]!;
 const title = `${p.name} — ${p.tagline[lang]} · ${ui.name[lang]}`;
 const pad = (n: number) => String(n).padStart(2, '0');
-const certificate = p.certificate && (await getImage({ src: p.certificate.src, width: 1400, format: 'webp', quality: 82 }));
+const certificates = await Promise.all(
+  (p.certificates ?? []).map(async (c) => ({ ...c, img: await getImage({ src: c.src, width: 1400, format: 'webp', quality: 82 }) })),
+);
 const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
 ---
 
@@ -106,18 +108,20 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
         <div class="case-body__intro">
           <p class="case-body__summary">{p.summary[lang]}</p>
           {
-            p.award &&
-              (p.certificate && certificate ? (
-                <button type="button" class="case-body__award case-body__award--cert" data-lightbox={certificate.src} data-lightbox-alt={p.certificate.alt[lang]}>
-                  <Image src={p.certificate.src} alt="" widths={[352, 704]} sizes="352px" quality={80} />
-                  <span>{p.award[lang]}</span>
-                  <span class="case-body__award-more">
-                    {u.certificate[lang]} <span aria-hidden="true">↗</span>
-                  </span>
-                </button>
-              ) : (
-                <p class="case-body__award">{p.award[lang]}</p>
-              ))
+            p.award && (
+              <div class="case-body__award">
+                <p>{p.award[lang]}</p>
+                {certificates.length > 0 && (
+                  <div class="case-body__certs">
+                    {certificates.map((c) => (
+                      <button type="button" class="case-body__cert" data-lightbox={c.img.src} data-lightbox-alt={c.alt[lang]}>
+                        {c.label[lang]} <span aria-hidden="true">↗</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
           }
         </div>
 
@@ -179,7 +183,7 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
           </div>
         </div>
       </div>
-      {p.certificate && <Lightbox lang={lang} />}
+      {certificates.length > 0 && <Lightbox lang={lang} />}
     </section>
 
     <!-- ===== галерея на тлі проєкту ===== -->
@@ -407,35 +411,32 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
     line-height: 1.35;
   }
 
-  /* плашка нагороди з мініатюрою сертифіката */
-  .case-body__award--cert {
-    display: grid;
-    gap: 14px;
-    padding: 12px 12px 16px;
+  .case-body__certs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 6px;
+  }
+
+  .case-body__cert {
+    padding: 4px 0;
     border: 0;
-    text-align: left;
-  }
-
-  .case-body__award--cert img {
-    width: 100%;
-    border-radius: 8px;
-  }
-
-  .case-body__award--cert > span {
-    padding-inline: 6px;
-  }
-
-  .case-body__award-more {
+    background: none;
     font-size: var(--step--1);
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: transparent;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
     text-underline-offset: 4px;
     transition: text-decoration-color 0.25s;
   }
 
-  .case-body__award--cert:hover .case-body__award-more {
+  .case-body__cert:hover {
     text-decoration-color: currentColor;
+  }
+
+  /* акцентний контур не видно на акцентному тлі */
+  .case-body__cert:focus-visible {
+    outline-color: currentColor;
   }
 
   .case-body__row {
