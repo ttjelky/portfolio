@@ -20,7 +20,7 @@ import vectorMTournament from '../assets/projects/vector/m-tournament.jpg';
 import scalarisMapLight from '../assets/projects/scalaris/map-light.jpg';
 import scalarisPanelDark from '../assets/projects/scalaris/panel-dark.jpg';
 import scalarisProfileLight from '../assets/projects/scalaris/profile-light.jpg';
-import scalarisMPanelDark from '../assets/projects/scalaris/m-panel-dark.jpg';
+import scalarisMLiveDark from '../assets/projects/scalaris/m-live-dark.jpg';
 import scalarisMPanelLight from '../assets/projects/scalaris/m-panel-light.jpg';
 import scalarisMChatDark from '../assets/projects/scalaris/m-chat-dark.jpg';
 import scalarisMResultsLight from '../assets/projects/scalaris/m-results-light.jpg';
@@ -405,7 +405,7 @@ export const PROJECTS: Project[] = [
       { value: { uk: '3-тє', en: '3rd' }, label: { uk: 'місце у фіналі', en: 'place at the final' } },
       { value: '450+', label: { uk: 'тестів', en: 'tests' } },
     ],
-    cover: { desktop: scalarisMapLight, phone: scalarisMPanelDark },
+    cover: { desktop: scalarisMapLight, phone: scalarisMLiveDark },
     // кадри чергують світлу й темну теми — застосунок має обидві
     gallery: [
       [{ src: scalarisMapLight, alt: { uk: 'Карта з людьми й активностями поруч, світла тема', en: 'Map with people and activities nearby, light theme' } }],
@@ -416,7 +416,7 @@ export const PROJECTS: Project[] = [
       [
         { src: scalarisMPanelLight, alt: { uk: 'Активність на телефоні', en: 'Activity on a phone' }, phone: true },
         { src: scalarisMChatDark, alt: { uk: 'Чат активності з точкою на карті', en: 'Activity chat with a map pin' }, phone: true },
-        { src: scalarisMResultsLight, alt: { uk: 'Результати квесту з подяками', en: 'Quest results with kudos' }, phone: true },
+        { src: scalarisMResultsLight, alt: { uk: 'Результат квесту з пройденим маршрутом', en: 'Quest result with the travelled route' }, phone: true },
       ],
       [
         { src: scalarisMProfileDark, alt: { uk: 'Досягнення в темній темі', en: 'Badges in the dark theme' }, phone: true },
