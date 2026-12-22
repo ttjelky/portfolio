@@ -321,12 +321,12 @@ export const PROJECTS: Project[] = [
     logo: scalarisLogo,
     tagline: { uk: 'Соціальна карта для активностей поруч', en: 'A social map for activities nearby' },
     summary: {
-      uk: 'Відкриваєш карту — бачиш людей поруч, готових до активності просто зараз. Збір, крос із чекпоінтами, ігрова зона чи квест: створюєш за хвилину, кличеш друзів або відкриваєш для всіх, а після фінішу отримуєш результати, досвід і досягнення.',
-      en: 'Open the map and see people nearby who are up for something right now. A meetup, a run with checkpoints, a game zone or a quest: create one in a minute, invite friends or open it to everyone, and get results, XP and badges after the finish.',
+      uk: 'Відкриваєш карту — бачиш людей поруч, готових до активності просто зараз. Збір, крос із чекпоінтами, ігрова зона чи квест: ставиш точку просто на карті, обираєш час і людей. Під час руху — великі цифри та стрілка до цілі, після фінішу — результат, пройдений маршрут і картинка для сторіс.',
+      en: 'Open the map and see people nearby who are up for something right now. A meetup, a run with checkpoints, a game zone or a quest: drop a pin right on the map, pick a time and people. On the move you get big digits and an arrow to the target; after the finish, your result, the route you covered and a picture for stories.',
     },
     context: {
-      uk: 'Фінальне завдання турніру ми отримали в Карпатах, і на весь продукт було 5 днів. Спали по 4–5 годин і писали ночами. На захисті Scalaris приніс команді 3-тє місце. Після турніру я повністю переробив дизайн, закрив аудит із 49 пунктів і додав другу хвилю механік.',
-      en: 'We got the final tournament brief in the Carpathian Mountains and had 5 days for the whole product. We slept 4–5 hours a night and coded through the nights. At the defence, Scalaris won our team 3rd place. After the tournament I fully redesigned it, closed a 49-item audit and added a second wave of mechanics.',
+      uk: 'Фінальне завдання турніру ми отримали в Карпатах, і на весь продукт було 5 днів. Спали по 4–5 годин і писали ночами. На захисті Scalaris приніс команді 3-тє місце. Після турніру я повністю переробив дизайн, закрив аудит із 49 пунктів, додав другу хвилю механік, а згодом перебудував головні сценарії й підготував продакшн-збірку в Docker.',
+      en: 'We got the final tournament brief in the Carpathian Mountains and had 5 days for the whole product. We slept 4–5 hours a night and coded through the nights. At the defence, Scalaris won our team 3rd place. After the tournament I fully redesigned it, closed a 49-item audit and added a second wave of mechanics, then rebuilt the main flows and prepared a production Docker setup.',
     },
     role: {
       uk: 'Тімлід · 50% коду · дизайн, логотип і всі технічні рішення',
@@ -353,15 +353,15 @@ export const PROJECTS: Project[] = [
         },
       },
     ],
-    stack: ['Django 6', 'Django REST Framework', 'Django Channels', 'PostGIS', 'Redis', 'React 19', 'Leaflet', 'Docker'],
+    stack: ['Django 6', 'Django REST Framework', 'Django Channels', 'PostGIS', 'Redis', 'React 19', 'Leaflet', 'MapLibre', 'Docker'],
     team: [TEAM.artem, TEAM.dergo],
     links: { github: 'https://github.com/ttjelky/Scalaris' },
     highlights: [
       {
-        title: { uk: 'Люди поруч', en: 'People nearby' },
+        title: { uk: 'Жива карта', en: 'A live map' },
         text: {
-          uk: 'PostGIS шукає користувачів у радіусі 5 км, а карта показує, хто зараз готовий долучитися.',
-          en: 'PostGIS finds users within 5 km, and the map shows who is ready to join right now.',
+          uk: 'PostGIS шукає людей у радіусі 5 км. Векторна карта — у кольорах бренду, світла й темна, у кожного типу активності своя форма мітки, а люди плавно рухаються.',
+          en: 'PostGIS finds people within 5 km. The vector map wears the brand colours, light and dark, every activity type has its own pin shape, and people glide as they move.',
         },
       },
       {
@@ -372,6 +372,20 @@ export const PROJECTS: Project[] = [
         },
       },
       {
+        title: { uk: 'Одна кнопка «Почати»', en: 'One Start button' },
+        text: {
+          uk: 'Точку ставиш на головній карті, далі час і люди, решта — під «Додатково». Активності поруч видно картками в шторці: «Іду» — і ти в грі.',
+          en: 'Drop a pin on the main map, then choose the time and people; the rest sits under “More options”. Nearby activities show up as cards, and one tap on “I’m in” joins you.',
+        },
+      },
+      {
+        title: { uk: 'Екран для руху', en: 'A screen for the move' },
+        text: {
+          uk: 'Під час кросу й квесту лишається головне: відстань великими цифрами, час, стрілка до чекпоінту або відрив від суперників. Зарахований чекпоінт відчувається вібрацією.',
+          en: 'During a run or a quest only the essentials stay: distance in big digits, time, an arrow to the checkpoint or the gap to your rivals. A counted checkpoint buzzes the phone.',
+        },
+      },
+      {
         title: { uk: 'Відкриті й заплановані', en: 'Open and scheduled' },
         text: {
           uk: 'Активність можна запланувати на потім, відкрити для всіх із лімітом місць чи схваленням і поширити посиланням. Учасники бачать ETA, тиснуть «запізнююсь», а погода підтягується сама.',
@@ -379,31 +393,31 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        title: { uk: 'Чесна гра й результати', en: 'Fair play and results' },
+        title: { uk: 'Чесна гра й фініш', en: 'Fair play and the finish' },
         text: {
-          uk: 'Сервер відсіює пересування на транспорті за швидкістю. Після фінішу — таблиця місць із часом на чекпоінтах і подяки учасникам.',
-          en: 'The server filters out travel by vehicle using speed checks. After the finish there is a results table with checkpoint splits and kudos for teammates.',
+          uk: 'Сервер відсіює пересування на транспорті за швидкістю. На фініші — місце, час на чекпоінтах, подяки учасникам, пройдений маршрут і картинка для сторіс без карти й координат.',
+          en: 'The server filters out travel by vehicle using speed checks. At the finish: your place, checkpoint splits, kudos for teammates, the route you covered and a story picture without the map or coordinates.',
         },
       },
       {
-        title: { uk: 'Рівні й рейтинг тижня', en: 'Levels and a weekly leaderboard' },
+        title: { uk: 'Цілі й рейтинг тижня', en: 'Goals and a weekly leaderboard' },
         text: {
-          uk: 'Досвід, рівні, серії тижнів і дев’ять досягнень, а ще рейтинг серед друзів, що щопонеділка починається з нуля.',
-          en: 'XP, levels, weekly streaks and nine badges, plus a friends leaderboard that resets every Monday.',
+          uk: 'Профіль показує найближчу ціль, а не нулі. Є досвід, рівні, серії тижнів, дев’ять медалей і рейтинг серед друзів, що щопонеділка починається з нуля.',
+          en: 'The profile shows your next goal instead of zeros. There are XP, levels, weekly streaks, nine badges and a friends leaderboard that resets every Monday.',
         },
       },
       {
         title: { uk: 'Реальний час і приватність', en: 'Real time and privacy' },
         text: {
-          uk: 'Запрошення, чат і позиції оновлюються через WebSocket. Можна сховатися з карти, показувати себе лише друзям, заблокувати людину або надіслати близьким посилання, де видно, де ти зараз.',
-          en: 'Invites, chat and positions update over WebSockets. You can hide from the map, show yourself only to friends, block someone, or send loved ones a live-location link.',
+          uk: 'Запрошення, чат і позиції оновлюються через WebSocket. Можна сховатися з карти, показувати себе лише друзям, заблокувати людину або надіслати близьким посилання, де видно, де ти зараз. Пройдений маршрут бачить лише сам учасник.',
+          en: 'Invites, chat and positions update over WebSockets. You can hide from the map, show yourself only to friends, block someone, or send loved ones a live-location link. The route you covered is visible to you alone.',
         },
       },
     ],
     stats: [
       { value: '5', label: { uk: 'днів на весь продукт', en: 'days for the whole product' } },
       { value: { uk: '3-тє', en: '3rd' }, label: { uk: 'місце у фіналі', en: 'place at the final' } },
-      { value: '450+', label: { uk: 'тестів', en: 'tests' } },
+      { value: '520+', label: { uk: 'тестів', en: 'tests' } },
     ],
     cover: { desktop: scalarisMapLight, phone: scalarisMLiveDark },
     // кадри чергують світлу й темну теми — застосунок має обидві
