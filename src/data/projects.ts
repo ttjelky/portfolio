@@ -64,6 +64,9 @@ import glazeMHero from '../assets/projects/glaze/m-hero.jpg';
 import glazeMColors from '../assets/projects/glaze/m-colors.jpg';
 import glazeMBooking from '../assets/projects/glaze/m-booking.jpg';
 
+// Сертифікати
+import clarityCert from '../assets/certificates/mentorship-clarity.png';
+
 // Логотипи продуктів (з їхніх репозиторіїв)
 import clarityLogo from '../assets/logos/clarity.svg';
 import vectorLogo from '../assets/logos/vector.svg';
@@ -97,6 +100,10 @@ export interface Project {
   status: L;
   inDev?: boolean;
   award?: L;
+  /** Сертифікат за нагороду — відкривається з плашки нагороди. */
+  certificate?: { src: ImageMetadata; alt: L };
+  /** Тимчасове повідомлення: після `until` зникає саме, а до того замінює статус. */
+  notice?: { until: string; status: L; text: L };
   stack: string[];
   team?: { name: string; url: string }[];
   links: { live?: string; github?: string };
@@ -143,9 +150,24 @@ export const PROJECTS: Project[] = [
     },
     period: { uk: 'Вересень — листопад 2026', en: 'Sep — Nov 2026' },
     status: { uk: 'Працює онлайн', en: 'Live' },
+    notice: {
+      until: '2027-01-01T00:00:00+02:00',
+      status: { uk: 'Тимчасова пауза', en: 'Temporarily paused' },
+      text: {
+        uk: 'Бекенд Clarity тимчасово не працює. Запрацює 1 січня 2027 року.',
+        en: 'Clarity’s backend is temporarily down. It will be back on January 1, 2027.',
+      },
+    },
     award: {
       uk: '1-ше місце серед 20 команд на Tech Youth Mentorship Program від Star for Life Ukraine',
       en: '1st place out of 20 teams at the Tech Youth Mentorship Program by Star for Life Ukraine',
+    },
+    certificate: {
+      src: clarityCert,
+      alt: {
+        uk: 'Сертифікат Star for Life Ukraine за перемогу Clarity у Tech Youth Mentorship Program',
+        en: 'Star for Life Ukraine certificate for Clarity winning the Tech Youth Mentorship Program',
+      },
     },
     stack: ['Django 6', 'Django REST Framework', 'React 19', 'Vite', 'React Router', 'PostgreSQL', 'Docker', 'nginx', 'LLM APIs'],
     links: { live: 'https://clarity-three-xi.vercel.app/', github: 'https://github.com/team2-Vought/Clarity' },

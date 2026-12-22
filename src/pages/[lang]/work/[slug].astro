@@ -1,8 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import ProjectVisual from '../../../components/ProjectVisual.astro';
 import Contact from '../../../components/Contact.astro';
+import Lightbox from '../../../components/Lightbox.astro';
 import { PROJECTS, type Project } from '../../../data/projects';
 import { LANGS, langPath, tv, ui, type Lang } from '../../../i18n';
 
@@ -21,6 +22,7 @@ const index = PROJECTS.indexOf(p);
 const next = PROJECTS[(index + 1) % PROJECTS.length]!;
 const title = `${p.name} — ${p.tagline[lang]} · ${ui.name[lang]}`;
 const pad = (n: number) => String(n).padStart(2, '0');
+const certificate = p.certificate && (await getImage({ src: p.certificate.src, width: 1400, format: 'webp', quality: 82 }));
 const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
 ---
 
@@ -50,7 +52,18 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
           </div>
           <div>
             <span class="label">{u.status[lang]}</span>
-            <p>{p.status[lang]}</p>
+            {
+              p.notice ? (
+                <>
+                  <p data-until={p.notice.until}>{p.notice.status[lang]}</p>
+                  <p data-from={p.notice.until} hidden>
+                    {p.status[lang]}
+                  </p>
+                </>
+              ) : (
+                <p>{p.status[lang]}</p>
+              )
+            }
           </div>
           <div class="case-hero__links">
             {
@@ -69,6 +82,13 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
             }
           </div>
         </div>
+        {
+          p.notice && (
+            <p class="case-hero__notice" role="note" data-until={p.notice.until}>
+              {p.notice.text[lang]}
+            </p>
+          )
+        }
       </div>
 
       <h1 class="case-hero__name display" data-fit-name>
@@ -85,7 +105,20 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
 
         <div class="case-body__intro">
           <p class="case-body__summary">{p.summary[lang]}</p>
-          {p.award && <p class="case-body__award">{p.award[lang]}</p>}
+          {
+            p.award &&
+              (p.certificate && certificate ? (
+                <button type="button" class="case-body__award case-body__award--cert" data-lightbox={certificate.src} data-lightbox-alt={p.certificate.alt[lang]}>
+                  <Image src={p.certificate.src} alt="" widths={[352, 704]} sizes="352px" quality={80} />
+                  <span>{p.award[lang]}</span>
+                  <span class="case-body__award-more">
+                    {u.certificate[lang]} <span aria-hidden="true">↗</span>
+                  </span>
+                </button>
+              ) : (
+                <p class="case-body__award">{p.award[lang]}</p>
+              ))
+          }
         </div>
 
         <div class="case-body__row">
@@ -146,6 +179,7 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
           </div>
         </div>
       </div>
+      {p.certificate && <Lightbox lang={lang} />}
     </section>
 
     <!-- ===== галерея на тлі проєкту ===== -->
@@ -284,6 +318,32 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
     align-items: end;
   }
 
+  .case-hero__notice {
+    align-self: flex-start;
+    margin-top: clamp(-40px, -2.6vw, -16px);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    line-height: 1.4;
+  }
+
+  .case-hero__notice[hidden] {
+    display: none;
+  }
+
+  .case-hero__notice::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
   .case-hero__name {
     width: 100%;
     max-width: calc(var(--max) + 2 * var(--gutter));
@@ -345,6 +405,37 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
     color: var(--on-accent);
     font-weight: 600;
     line-height: 1.35;
+  }
+
+  /* плашка нагороди з мініатюрою сертифіката */
+  .case-body__award--cert {
+    display: grid;
+    gap: 14px;
+    padding: 12px 12px 16px;
+    border: 0;
+    text-align: left;
+  }
+
+  .case-body__award--cert img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .case-body__award--cert > span {
+    padding-inline: 6px;
+  }
+
+  .case-body__award-more {
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.25s;
+  }
+
+  .case-body__award--cert:hover .case-body__award-more {
+    text-decoration-color: currentColor;
   }
 
   .case-body__row {

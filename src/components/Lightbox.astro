@@ -1,0 +1,61 @@
+---
+// Перегляд сертифікатів на весь екран; відкривають кнопки з data-lightbox (див. site.ts)
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<dialog class="lightbox" data-lightbox-dialog aria-label={ui.awards.view[lang]}>
+  <form method="dialog">
+    <button class="lightbox__close" aria-label={ui.nav.close[lang]}>✕</button>
+  </form>
+  <img alt="" data-lightbox-img />
+</dialog>
+
+<style>
+  .lightbox {
+    width: min(92vw, 1100px);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    overflow: visible;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(11, 11, 11, 0.85);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox img {
+    width: 100%;
+    max-height: 92vh;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .lightbox__close {
+      top: 8px;
+      right: 8px;
+    }
+  }
+</style>

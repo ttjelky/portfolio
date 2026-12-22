@@ -208,6 +208,17 @@ function initLightbox() {
   dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
 }
 
+/* ---------- Тимчасові повідомлення: після дати ховаємо їх і повертаємо звичайний вміст ---------- */
+function initNotices() {
+  document.querySelectorAll<HTMLElement>('[data-until]').forEach((el) => {
+    if (Date.now() >= Date.parse(el.dataset.until ?? '')) el.hidden = true;
+  });
+  document.querySelectorAll<HTMLElement>('[data-from]').forEach((el) => {
+    if (Date.now() >= Date.parse(el.dataset.from ?? '')) el.hidden = false;
+  });
+}
+
+initNotices();
 initReveal();
 initNav();
 initLangMemory();
