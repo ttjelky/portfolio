@@ -209,7 +209,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     stats: [
-      { value: '450+', label: { uk: 'тестів бекенду', en: 'backend tests' } },
+      { value: '550+', label: { uk: 'тестів бекенду', en: 'backend tests' } },
       { value: '9', label: { uk: 'провайдерів моделей', en: 'model providers' } },
       { value: '2', label: { uk: 'мови інтерфейсу', en: 'UI languages' } },
     ],
