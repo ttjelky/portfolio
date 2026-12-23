@@ -2,6 +2,16 @@ import type { ImageMetadata } from 'astro';
 import type { L } from '../i18n';
 
 // Скріншоти
+import folioCover from '../assets/projects/folio/cover.jpg';
+import folioDump from '../assets/projects/folio/dump.jpg';
+import folioCalendar from '../assets/projects/folio/calendar.jpg';
+import folioArticle from '../assets/projects/folio/article.jpg';
+import folioLog from '../assets/projects/folio/log.jpg';
+import folioProjects from '../assets/projects/folio/projects.jpg';
+import folioMDump from '../assets/projects/folio/m-dump.jpg';
+import folioMCalendar from '../assets/projects/folio/m-calendar.jpg';
+import folioMProjects from '../assets/projects/folio/m-projects.jpg';
+
 import clarityLightChat from '../assets/projects/clarity/light-chat.jpg';
 import clarityLightHome from '../assets/projects/clarity/light-home.jpg';
 import clarityLightHistory from '../assets/projects/clarity/light-history.jpg';
@@ -73,6 +83,7 @@ import sflCert from '../assets/certificates/tech-camp-3rd.png';
 import manCert from '../assets/certificates/tech-camp-man.png';
 
 // Логотипи продуктів (з їхніх репозиторіїв)
+import folioLogo from '../assets/logos/folio.svg';
 import clarityLogo from '../assets/logos/clarity.svg';
 import vectorLogo from '../assets/logos/vector.svg';
 import scalarisLogo from '../assets/logos/scalaris.svg';
@@ -104,6 +115,8 @@ export interface Project {
   period: L;
   status: L;
   inDev?: boolean;
+  /** Найновіший проєкт: замість звичайної панелі — FolioVisual з особливою появою. */
+  newest?: boolean;
   award?: L;
   /** Документи за нагороду — кнопки в плашці нагороди. */
   certificates?: { src: ImageMetadata; label: L; alt: L }[];
@@ -133,6 +146,84 @@ const TOURNAMENT_FINAL: L = {
 const VIEW_CERTIFICATE: L = { uk: 'Переглянути сертифікат', en: 'View certificate' };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'folio',
+    name: 'Folio',
+    kind: 'product',
+    accent: '#ffe566',
+    onAccent: '#1c1917',
+    panel: 'linear-gradient(160deg, #ffec8f 0%, #ffe066 60%, #f9d44c 100%)',
+    dark: false,
+    logo: folioLogo,
+    tagline: { uk: 'To-do list навпаки', en: 'A to-do list in reverse' },
+    summary: {
+      uk: 'Щоденник зробленого. Увечері пишеш кілька речень про день, як є, — а Folio складає з них статтю, список зробленого й оцінку дня.',
+      en: 'A journal of things done. In the evening you write a few messy sentences about your day, and Folio turns them into an article, a list of what you did and a score.',
+    },
+    context: {
+      uk: 'Списки справ щовечора нагадують про те, чого ти не встиг. Мені хотілося навпаки: щоб день закінчувався доказом, що він минув недарма. Тому у Folio немає планів і дедлайнів, лише те, що вже сталося. Цей кейс росте разом із застосунком: я зараз його роблю.',
+      en: 'Every evening a to-do list reminds you of what you didn’t get to. I wanted the opposite: a day that ends with proof it wasn’t wasted. So Folio has no plans and no deadlines, only what has already happened. This case study grows with the app, which I’m building right now.',
+    },
+    role: { uk: 'Ідея, дизайн і розробка', en: 'Idea, design and development' },
+    period: { uk: 'Грудень 2026 — зараз', en: 'Dec 2026 — now' },
+    status: { uk: 'У розробці', en: 'In development' },
+    inDev: true,
+    newest: true,
+    stack: ['React 19', 'TypeScript', 'Vite 8', 'Matter.js', 'Django 6', 'Django REST Framework', 'PostgreSQL', 'Gemini / OpenAI API'],
+    links: {},
+    highlights: [
+      {
+        title: { uk: 'З потоку думок — стаття', en: 'From a brain-dump to an article' },
+        text: {
+          uk: 'Пишеш як думаєш. Мовна модель дає дню назву, складає статтю й окремо виписує зроблене з оцінкою зусиль. Без ключа до моделі текст розбирає вбудований парсер.',
+          en: 'Write the way you think. A language model names the day, shapes the article and lists what you did with an effort score. With no model key, a built-in parser does the job.',
+        },
+      },
+      {
+        title: { uk: 'Порівняння лише із собою', en: 'You against your usual self' },
+        text: {
+          uk: 'Оцінку рахує формула, а не модель: зусилля множаться на вагу напряму й порівнюються із середнім за 28 днів. Дні відпочинку й хвороби середнє не псують.',
+          en: 'The score comes from a formula, not the model: effort times the weight of its focus area, compared with your 28-day average. Rest and sick days never drag that average down.',
+        },
+      },
+      {
+        title: { uk: 'Стіл, який можна поворушити', en: 'A desk you can mess with' },
+        text: {
+          uk: 'Камера, чашка матчі, гумка й зім’ятий папір справді падають, торкаються одне одного і країв екрана. Їх можна брати й кидати. Предмети на картці цього проєкту — звідти.',
+          en: 'A camera, a matcha mug, an eraser and crumpled paper really do fall, bump into each other and rest against the screen edges. Pick them up and throw them. The objects on this project’s card come from there.',
+        },
+      },
+      {
+        title: { uk: 'Журнал змін для проєктів', en: 'Patch notes for your projects' },
+        text: {
+          uk: 'У кожного проєкту своя стрічка оновлень, як патчноути в іграх: «додано», «покращено», «виправлено». Folio веде у Folio і власну історію.',
+          en: 'Every project gets its own feed of updates, like patch notes in games: added, improved, fixed. Folio keeps its own history in Folio, too.',
+        },
+      },
+    ],
+    stats: [
+      { value: '28', label: { uk: 'днів у твоєму середньому', en: 'days in your average' } },
+      { value: '10', label: { uk: 'предметів на столі', en: 'objects on the desk' } },
+      { value: '0', label: { uk: 'планів і дедлайнів', en: 'plans and deadlines' } },
+    ],
+    cover: { desktop: folioCover, phone: folioMCalendar },
+    gallery: [
+      [{ src: folioDump, alt: { uk: 'Головний екран: поле для тексту, стаття дня, список зробленого й предмети на столі', en: 'Main screen: text field, today’s article, the done list and objects on the desk' } }],
+      [
+        { src: folioCalendar, alt: { uk: 'Календар із назвами й оцінками днів', en: 'Calendar with day titles and scores' } },
+        { src: folioArticle, alt: { uk: 'Стаття дня', en: 'Article of the day' } },
+      ],
+      [
+        { src: folioMDump, alt: { uk: 'Головний екран на телефоні', en: 'Main screen on a phone' }, phone: true },
+        { src: folioMCalendar, alt: { uk: 'Календар на телефоні', en: 'Calendar on a phone' }, phone: true },
+        { src: folioMProjects, alt: { uk: 'Проєкти на телефоні', en: 'Projects on a phone' }, phone: true },
+      ],
+      [
+        { src: folioLog, alt: { uk: 'Архів днів із графіком оцінок', en: 'Archive of days with a score chart' } },
+        { src: folioProjects, alt: { uk: 'Проєкти з журналом змін', en: 'Projects with a changelog' } },
+      ],
+    ],
+  },
   {
     slug: 'clarity',
     name: 'Clarity',

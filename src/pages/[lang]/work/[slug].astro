@@ -1,6 +1,7 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
+import FolioVisual from '../../../components/FolioVisual.astro';
 import ProjectVisual from '../../../components/ProjectVisual.astro';
 import Contact from '../../../components/Contact.astro';
 import Lightbox from '../../../components/Lightbox.astro';
@@ -101,9 +102,15 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
     <!-- ===== світлий опис ===== -->
     <section class="sheet theme-light case-body" data-section style={accent}>
       <div class="container">
-        <div data-reveal-clip>
-          <ProjectVisual project={p} eager />
-        </div>
+        {
+          p.newest ? (
+            <FolioVisual project={p} lang={lang} eager />
+          ) : (
+            <div data-reveal-clip>
+              <ProjectVisual project={p} eager />
+            </div>
+          )
+        }
 
         <div class="case-body__intro">
           <p class="case-body__summary">{p.summary[lang]}</p>
@@ -617,6 +624,11 @@ const accent = `--accent: ${p.accent}; --on-accent: ${p.onAccent}`;
 
     .case-gallery__row:not(.case-gallery__row--phones) {
       flex-direction: column;
+    }
+
+    /* у стовпчику flex-basis: 0 означає нульову висоту — беремо її з пропорцій */
+    .case-gallery__row:not(.case-gallery__row--phones) .case-gallery__shot {
+      flex: none !important;
     }
 
     .case-gallery__row--phones {

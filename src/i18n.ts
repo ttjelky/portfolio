@@ -73,6 +73,9 @@ export const ui = {
     },
     open: { uk: 'Відкрити кейс', en: 'Open case study' },
     inDev: { uk: 'У розробці', en: 'In development' },
+    newest: { uk: 'Найновіший проєкт', en: 'Newest project' },
+    /** Друкується на порожній картці Folio, перш ніж на неї лягають екрани. */
+    folioTyped: { uk: 'сьогодні я роблю Folio', en: 'today I’m building Folio' },
   },
 
   services: {

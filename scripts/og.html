@@ -44,10 +44,10 @@
       h1.textContent = q.get('title');
       document.getElementById('sub').textContent = q.get('sub');
       document.getElementById('tag').textContent = q.get('tag');
-      // підганяємо заголовок на всю ширину
+      // підганяємо заголовок на всю ширину (короткі назви обмежує висота картинки)
       document.fonts.ready.then(() => {
         h1.style.fontSize = '100px';
-        h1.style.fontSize = Math.floor((1200 - 128) / h1.scrollWidth * 100) + 'px';
+        h1.style.fontSize = Math.min(470, Math.floor((1200 - 128) / h1.scrollWidth * 100)) + 'px';
         document.body.dataset.ready = '1';
       });
     </script>

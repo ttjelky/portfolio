@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import FolioVisual from './FolioVisual.astro';
 import ProjectVisual from './ProjectVisual.astro';
 import { PRODUCTS } from '../data/projects';
 import { langPath, ui, type Lang } from '../i18n';
@@ -36,9 +37,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </h3>
                 <p class="work__tagline">{p.tagline[lang]}</p>
               </div>
-              <div data-reveal-clip>
-                <ProjectVisual project={p} />
-              </div>
+              {p.newest ? (
+                <FolioVisual project={p} lang={lang} />
+              ) : (
+                <div data-reveal-clip>
+                  <ProjectVisual project={p} />
+                </div>
+              )}
               <div class="work__meta" data-reveal>
                 <p class="work__role">{p.role[lang]}</p>
                 <p class="label">{p.period[lang]}</p>

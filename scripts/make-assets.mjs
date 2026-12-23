@@ -15,6 +15,7 @@ const site = {
 
 // Назви й підзаголовки мають збігатися з src/data/projects.ts
 const projects = {
+  folio: { uk: 'To-do list навпаки', en: 'A to-do list in reverse' },
   clarity: { uk: 'AI-рада для складних рішень', en: 'An AI council for hard decisions' },
   vector: { uk: 'Платформа для турнірів з будь-якого предмета', en: 'A platform for tournaments in any subject' },
   scalaris: { uk: 'Соціальна карта для активностей поруч · 3-тє місце у фіналі турніру', en: 'A social map for activities nearby · 3rd place at the tournament final' },
@@ -26,6 +27,7 @@ const projects = {
 };
 // кольори світіння — з самих проєктів
 const glow = {
+  folio: ['#ffe566', '#c7e2ff'],
   clarity: ['#f29bb0', '#9ed8ee'],
   vector: ['#2f6bff', '#c04848'],
   scalaris: ['#c6f135', '#607818'],
@@ -35,7 +37,7 @@ const glow = {
   britva: ['#c9a27a', '#603018'],
   glaze: ['#7a1a2c', '#e9e3d8'],
 };
-const names = { clarity: 'Clarity', vector: 'Vector', scalaris: 'Scalaris', worldlog: 'WorldLog', usucha: 'USUCHA', grafit: 'Grafit', britva: 'Britva', glaze: 'Glaze' };
+const names = { folio: 'Folio', clarity: 'Clarity', vector: 'Vector', scalaris: 'Scalaris', worldlog: 'WorldLog', usucha: 'USUCHA', grafit: 'Grafit', britva: 'Britva', glaze: 'Glaze' };
 
 await mkdir(`${root}public/og`, { recursive: true });
 await mkdir(`${root}public/cv`, { recursive: true });
