@@ -158,8 +158,10 @@ const things = Object.entries(files).map(([path, file]) => {
   /* ---- наліпка ---- */
   .fv__sticker {
     position: absolute;
-    right: 3.2%;
+    /* по центру вільної смуги над екранами, в один край із телефоном */
+    right: 8%;
     top: 6%;
+    translate: 0 -50%;
     padding: 0.5em 0.95em 0.55em;
     border-radius: 999px;
     background: #1c1917;
@@ -168,7 +170,6 @@ const things = Object.entries(files).map(([path, file]) => {
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.1;
-    rotate: 5deg;
   }
 
   /* ---- рядок, що друкується ---- */
@@ -225,7 +226,8 @@ const things = Object.entries(files).map(([path, file]) => {
     }
 
     .fv__sticker {
-      top: 3.5%;
+      right: 5%;
+      top: 6.5%;
     }
 
     .fv__thing {
@@ -317,9 +319,9 @@ const things = Object.entries(files).map(([path, file]) => {
     // 4. Останньою ляскає наліпка.
     find('sticker')?.animate(
       [
-        { transform: 'scale(2.6) rotate(-16deg)', opacity: 0, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
-        { transform: 'scale(0.9) rotate(2deg)', opacity: 1, offset: 0.55 },
-        { transform: 'scale(1.04) rotate(-1deg)', offset: 0.78 },
+        { transform: 'scale(1.8)', opacity: 0, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
+        { transform: 'scale(0.94)', opacity: 1, offset: 0.55 },
+        { transform: 'scale(1.02)', offset: 0.78 },
         { transform: 'none' },
       ],
       { duration: 480, delay: 2500, fill: 'backwards' },
