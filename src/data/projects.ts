@@ -563,17 +563,16 @@ export const PROJECTS: Project[] = [
       en: 'A shared journal for a game world: locations with coordinates, an interactive map, tasks and projects, a timeline split into eras, a wiki styled as a book and a relationship graph. Every world wears the colours of its biome.',
     },
     context: {
-      uk: 'Великі сервери живуть місяцями, і історія світу губиться в чатах і скріншотах. WorldLog збирає все в одному місці, щоб команда пам’ятала, що, де і коли сталося. Проєкт моєї команди DiJital, відкритий код під ліцензією MIT.',
-      en: 'Big servers live for months, and a world’s history gets lost in chats and screenshots. WorldLog keeps it all in one place so the team remembers what happened, where and when. A project by my team DiJital, open source under the MIT licence.',
+      uk: 'Великі сервери живуть місяцями, і історія світу губиться в чатах і скріншотах. WorldLog збирає все в одному місці, щоб команда пам’ятала, що, де і коли сталося. Відкритий код під ліцензією MIT.',
+      en: 'Big servers live for months, and a world’s history gets lost in chats and screenshots. WorldLog keeps it all in one place so the team remembers what happened, where and when. Open source under the MIT licence.',
     },
     role: {
-      uk: 'Ідея · 90% коду · дизайн, логотип і айдентика · керую напарником',
-      en: 'Idea · 90% of the code · design, logo and identity · leading a teammate',
+      uk: 'Ідея · розробка фронтенду й бекенду · дизайн, логотип і айдентика',
+      en: 'Idea · frontend and backend development · design, logo and identity',
     },
     period: { uk: 'Серпень — грудень 2026', en: 'Aug — Dec 2026' },
     status: { uk: 'Завершено, відкритий код', en: 'Complete, open source' },
     stack: ['Django 6', 'Django REST Framework', 'SimpleJWT', 'React 19', 'React Router 7', 'MUI', 'TanStack Query', 'D3', 'PostgreSQL'],
-    team: [TEAM.dergo],
     links: { github: 'https://github.com/ttjelky/Worldlog' },
     highlights: [
       {
