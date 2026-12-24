@@ -31,7 +31,7 @@ const glow = {
   clarity: ['#f29bb0', '#9ed8ee'],
   vector: ['#2f6bff', '#c04848'],
   scalaris: ['#c6f135', '#607818'],
-  worldlog: ['#f0a830', '#c06078'],
+  worldlog: ['#8fcbb3', '#47573f'],
   usucha: ['#9cc25a', '#1d3a22'],
   grafit: ['#ff3b1f', '#3a3a3a'],
   britva: ['#c9a27a', '#603018'],

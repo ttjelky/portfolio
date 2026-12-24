@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const a = ui.about;
 const label = (x: string | L) => (typeof x === 'string' ? x : t(x, lang));
-// акцент секції — бурштин WorldLog: проєкт, де я відповідаю за все, від ідеї до айдентики
+// акцент секції — туманна м’ята WorldLog: проєкт, де я відповідаю за все, від ідеї до айдентики
 const worldlog = PROJECTS.find((p) => p.slug === 'worldlog')!;
 ---
 

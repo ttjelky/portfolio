@@ -90,7 +90,7 @@ import folioLogo from '../assets/logos/folio.svg';
 import clarityLogo from '../assets/logos/clarity.svg';
 import vectorLogo from '../assets/logos/vector.svg';
 import scalarisLogo from '../assets/logos/scalaris.svg';
-import worldlogLogo from '../assets/logos/worldlog.svg';
+import worldlogLogo from '../assets/logos/worldlog.png';
 
 export interface Shot {
   src: ImageMetadata;
@@ -552,9 +552,9 @@ export const PROJECTS: Project[] = [
     slug: 'worldlog',
     name: 'WorldLog',
     kind: 'product',
-    accent: '#f0a830',
+    accent: '#8fcbb3',
     onAccent: '#0b0b0b',
-    panel: 'linear-gradient(160deg, #f6b744 0%, #f0a830 55%, #e58a3c 100%)',
+    panel: 'linear-gradient(160deg, #bfe0d0 0%, #8fcbb3 50%, #5f9f92 100%)',
     dark: false,
     logo: worldlogLogo,
     tagline: { uk: 'Паспорт Minecraft-світу', en: 'A passport for a Minecraft world' },
