@@ -46,7 +46,10 @@ import worldlogWorlds from '../assets/projects/worldlog/worlds.jpg';
 import worldlogWorld from '../assets/projects/worldlog/world.jpg';
 import worldlogWiki from '../assets/projects/worldlog/wiki.jpg';
 import worldlogGraph from '../assets/projects/worldlog/graph.jpg';
+import worldlogMap from '../assets/projects/worldlog/map.jpg';
 import worldlogMLanding from '../assets/projects/worldlog/m-landing.jpg';
+import worldlogMWorld from '../assets/projects/worldlog/m-world.jpg';
+import worldlogMBoard from '../assets/projects/worldlog/m-board.jpg';
 
 import britvaGallery from '../assets/projects/britva/gallery.jpg';
 import britvaHero from '../assets/projects/britva/hero.jpg';
@@ -87,7 +90,7 @@ import folioLogo from '../assets/logos/folio.svg';
 import clarityLogo from '../assets/logos/clarity.svg';
 import vectorLogo from '../assets/logos/vector.svg';
 import scalarisLogo from '../assets/logos/scalaris.svg';
-import worldlogLogo from '../assets/logos/worldlog.png';
+import worldlogLogo from '../assets/logos/worldlog.svg';
 
 export interface Shot {
   src: ImageMetadata;
@@ -556,8 +559,8 @@ export const PROJECTS: Project[] = [
     logo: worldlogLogo,
     tagline: { uk: 'Паспорт Minecraft-світу', en: 'A passport for a Minecraft world' },
     summary: {
-      uk: 'Командний щоденник ігрового світу: гравці, локації з координатами, задачі й проєкти, хроніка подій за епохами, вікі з посиланнями між сторінками і граф зв’язків. У кожного світу — своя тема оформлення.',
-      en: 'A shared journal for a game world: players, locations with coordinates, tasks and projects, a timeline split into eras, a wiki with links between pages and a relationship graph. Every world gets its own visual theme.',
+      uk: 'Командний щоденник ігрового світу: локації з координатами, інтерактивна мапа, задачі й проєкти, хроніка подій за епохами, вікі у вигляді книги і граф зв’язків. У кожного світу — свої кольори біому.',
+      en: 'A shared journal for a game world: locations with coordinates, an interactive map, tasks and projects, a timeline split into eras, a wiki styled as a book and a relationship graph. Every world wears the colours of its biome.',
     },
     context: {
       uk: 'Великі сервери живуть місяцями, і історія світу губиться в чатах і скріншотах. WorldLog збирає все в одному місці, щоб команда пам’ятала, що, де і коли сталося. Проєкт моєї команди DiJital, відкритий код під ліцензією MIT.',
@@ -567,9 +570,8 @@ export const PROJECTS: Project[] = [
       uk: 'Ідея · 90% коду · дизайн, логотип і айдентика · керую напарником',
       en: 'Idea · 90% of the code · design, logo and identity · leading a teammate',
     },
-    period: { uk: 'Серпень 2026 — зараз', en: 'Aug 2026 — now' },
-    status: { uk: 'У розробці', en: 'In development' },
-    inDev: true,
+    period: { uk: 'Серпень — грудень 2026', en: 'Aug — Dec 2026' },
+    status: { uk: 'Завершено, відкритий код', en: 'Complete, open source' },
     stack: ['Django 6', 'Django REST Framework', 'SimpleJWT', 'React 19', 'React Router 7', 'MUI', 'TanStack Query', 'D3', 'PostgreSQL'],
     team: [TEAM.dergo],
     links: { github: 'https://github.com/ttjelky/Worldlog' },
@@ -577,48 +579,54 @@ export const PROJECTS: Project[] = [
       {
         title: { uk: 'Увесь світ на одній сторінці', en: 'The whole world on one page' },
         text: {
-          uk: 'Гравці, локації, задачі, хроніка, нотатки, проєкти, планер, закладки, ідеї з голосуванням — картки, які можна переставляти й ховати.',
-          en: 'Players, locations, tasks, timeline, notes, projects, planner, bookmarks, ideas with voting — cards you can rearrange and hide.',
+          uk: 'Локації, задачі, історія, нотатки, персонажі, проєкти й ідеї — картки, які можна переставляти, розтягувати й ховати. Нове вписується просто в список і зберігається саме.',
+          en: 'Locations, tasks, history, notes, characters, projects and ideas — cards you can rearrange, resize and hide. New items are typed straight into the list and save by themselves.',
         },
       },
       {
-        title: { uk: 'Вікі й граф зв’язків', en: 'Wiki and relationship graph' },
+        title: { uk: 'Мапа світу', en: 'A map of the world' },
         text: {
-          uk: 'Сторінки персонажів, фракцій і подій з інфобоксами й [[посиланнями]]. Зв’язки між ними видно на інтерактивному графі на D3.',
-          en: 'Pages for characters, factions and events with infoboxes and [[links]]. Their relationships show up on an interactive D3 graph.',
+          uk: 'Локації стають на мапу за координатами, у кожному вимірі окремо. Поверх можна прокласти дороги, обвести землі й поміряти відстань лінійкою.',
+          en: 'Locations land on the map by their coordinates, separately for each dimension. On top you can draw roads and territories and measure distances with a ruler.',
         },
       },
       {
-        title: { uk: 'Хроніка за епохами', en: 'A timeline in eras' },
+        title: { uk: 'Вікі-книга й граф зв’язків', en: 'A wiki book and a relationship graph' },
         text: {
-          uk: 'Події з датою, ігровим днем, координатами й учасниками складаються в дорожню карту історії світу.',
-          en: 'Events with a date, in-game day, coordinates and participants form a roadmap of the world’s history.',
+          uk: 'Сторінки персонажів, фракцій і подій з інфобоксами й [[посиланнями]] зібрані в книгу зі змістом. Зв’язки між ними видно на інтерактивному графі на D3.',
+          en: 'Pages for characters, factions and events, with infoboxes and [[links]], form a book with a table of contents. Their relationships show up on an interactive D3 graph.',
         },
       },
       {
-        title: { uk: 'Дев’ять тем і спільнота', en: 'Nine themes and a community' },
+        title: { uk: 'Вісім біомів, один стиль', en: 'Eight biomes, one style' },
         text: {
-          uk: 'Теми за біомами Minecraft, публічні світи, друзі, запити на доступ і сповіщення.',
-          en: 'Themes based on Minecraft biomes, public worlds, friends, access requests and notifications.',
+          uk: 'Тема перефарбовує весь світ, а контраст тексту в кожній перевіряють тести. Правила дизайну теж записані тестами: чужий шрифт чи колір не пройде CI.',
+          en: 'A theme recolours the whole world, and tests check text contrast in each one. The design rules are tests too: a stray font or colour fails CI.',
         },
       },
     ],
     stats: [
-      { value: '14', label: { uk: 'розділів світу', en: 'world sections' } },
-      { value: '9', label: { uk: 'тем оформлення', en: 'visual themes' } },
+      { value: '300', label: { uk: 'автоматичних тестів', en: 'automated tests' } },
+      { value: '8', label: { uk: 'тем за біомами', en: 'biome themes' } },
       { value: 'MIT', label: { uk: 'відкритий код', en: 'open source' } },
     ],
-    cover: { desktop: worldlogWorld, phone: worldlogMLanding },
+    cover: { desktop: worldlogWorld, phone: worldlogMBoard },
     gallery: [
-      [{ src: worldlogLanding, alt: { uk: 'Лендинг WorldLog', en: 'WorldLog landing page' } }],
+      [{ src: worldlogLanding, alt: { uk: 'Лендинг WorldLog із вибором біому', en: 'WorldLog landing page with a biome picker' } }],
       [
-        { src: worldlogWorld, alt: { uk: 'Паспорт світу та картки розділів', en: 'World passport and section cards' } },
-        { src: worldlogWorlds, alt: { uk: 'Список світів', en: 'List of worlds' } },
+        { src: worldlogWorld, alt: { uk: 'Сторінка світу: шапка, локації й задачі', en: 'World page: header, locations and tasks' } },
+        { src: worldlogMap, alt: { uk: 'Мапа світу з дорогами й землями', en: 'World map with roads and territories' } },
       ],
       [
-        { src: worldlogWiki, alt: { uk: 'Книга вікі зі змістом', en: 'Wiki book with table of contents' } },
+        { src: worldlogMLanding, alt: { uk: 'Лендинг на телефоні', en: 'Landing page on a phone' }, phone: true },
+        { src: worldlogMWorld, alt: { uk: 'Шапка світу на телефоні', en: 'World header on a phone' }, phone: true },
+        { src: worldlogMBoard, alt: { uk: 'Локації й задачі на телефоні', en: 'Locations and tasks on a phone' }, phone: true },
+      ],
+      [
+        { src: worldlogWiki, alt: { uk: 'Книга вікі зі змістом', en: 'Wiki book with a table of contents' } },
         { src: worldlogGraph, alt: { uk: 'Інтерактивний граф зв’язків на D3', en: 'Interactive D3 relationship graph' } },
       ],
+      [{ src: worldlogWorlds, alt: { uk: 'Головна: останній світ і найближчі задачі', en: 'Home: the last world and its upcoming tasks' } }],
     ],
   },
   {
