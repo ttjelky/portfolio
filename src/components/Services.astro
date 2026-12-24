@@ -21,7 +21,7 @@ const stickers = [
   { text: s.stickers.landing[lang], p: color('scalaris'), x: 6, y: 16, r: -9, shape: 'tag' },
   { text: s.stickers.booking[lang], p: color('clarity'), x: 70, y: 9, r: 7, shape: 'round' },
   { text: s.stickers.business[lang], p: color('worldlog'), x: 4, y: 62, r: 6, shape: 'tag' },
-  { text: s.stickers.app[lang], p: color('vector'), x: 72, y: 60, r: -6, shape: 'tag' },
+  { text: s.stickers.app[lang], p: color('vector'), x: 72, mx: 44, y: 60, r: -6, shape: 'tag' },
   { text: s.stickers.design[lang], p: color('glaze'), x: 30, y: 74, r: -4, shape: 'pill' },
   { text: s.stickers.mobile[lang], p: britva, x: 52, y: 4, r: -3, shape: 'pill' },
 ];
@@ -56,7 +56,7 @@ const stickers = [
       stickers.map((st) => (
         <span
           class:list={['sticker', `sticker--${st.shape}`]}
-          style={`--x: ${st.x}%; --y: ${st.y}%; --r: ${st.r}deg; --c: ${st.p.accent}; --t: ${st.p.onAccent}`}
+          style={`--x: ${st.x}%; --mx: ${st.mx ?? st.x}%; --y: ${st.y}%; --r: ${st.r}deg; --c: ${st.p.accent}; --t: ${st.p.onAccent}`}
           data-sticker
         >
           {st.text}
@@ -429,6 +429,11 @@ const stickers = [
   }
 
   @media (max-width: 640px) {
+    /* довгий напис не має вилазити за край дошки */
+    .sticker {
+      left: var(--mx);
+    }
+
     .board {
       height: 520px;
       margin-right: 0;

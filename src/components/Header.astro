@@ -20,7 +20,7 @@ const other = lang === 'uk' ? 'en' : 'uk';
 <!-- Плаваюча «пігулка»: зверху на десктопі, знизу на телефоні -->
 <nav class="nav" aria-label={ui.nav.main[lang]} data-nav>
   <span class="nav__indicator" aria-hidden="true" data-nav-indicator></span>
-  <a href={home} class="nav__mark" aria-label={ui.name[lang]}>OB</a>
+  <a href={home} class="nav__mark" aria-label={`OB, ${ui.name[lang]}`}>OB</a>
   {
     links.map((l) => (
       <a href={`${home}#${l.id}`} class:list={['nav__link', { 'nav__link--wide': l.wide }]} data-nav-link={l.id}>

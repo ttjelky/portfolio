@@ -242,8 +242,8 @@ export const PROJECTS: Project[] = [
       en: 'You ask a question, and several AI participants with different personalities debate it. A moderator turns the arguments into a decision, and an AI Devil hunts for its weak spots. You get a conclusion with pros, risks, the minority view and a next step.',
     },
     context: {
-      uk: 'Коли рішення справді важке, одна відповідь чат-бота лише підтверджує те, що ви хотіли почути. Clarity влаштовує справжню дискусію: різні погляди, суперечка, перевірка — і лише потім висновок. Це мій найновіший і технічно найскладніший проєкт.',
-      en: 'When a decision is genuinely hard, a single chatbot answer just confirms what you wanted to hear. Clarity runs a real discussion: different views, an argument, a check — and only then a conclusion. It is my newest and most technically ambitious project.',
+      uk: 'Коли рішення справді важке, одна відповідь чат-бота лише підтверджує те, що ви хотіли почути. Clarity влаштовує справжню дискусію: різні погляди, суперечка, перевірка — і лише потім висновок. Технічно це мій найскладніший проєкт.',
+      en: 'When a decision is genuinely hard, a single chatbot answer just confirms what you wanted to hear. Clarity runs a real discussion: different views, an argument, a check — and only then a conclusion. It is my most technically ambitious project.',
     },
     role: {
       uk: 'Ідея, логотип, увесь код і архітектура, фінальний дизайн',
@@ -332,7 +332,7 @@ export const PROJECTS: Project[] = [
     slug: 'vector',
     name: 'Vector',
     kind: 'product',
-    accent: '#2f6bff',
+    accent: '#2b66fa',
     onAccent: '#ffffff',
     panel: 'linear-gradient(150deg, #e9e6fb 0%, #d9d8fa 45%, #f3d6d6 100%)',
     dark: false,
@@ -356,7 +356,7 @@ export const PROJECTS: Project[] = [
       uk: 'Топ-4 зі 121 команди — вихід у фінал турніру',
       en: 'Top 4 of 121 teams — qualified for the tournament final',
     },
-    stack: ['Django 6', 'Django REST Framework', 'Django Channels', 'SimpleJWT', 'ReportLab', 'React 18', 'Vite', 'CSS Modules'],
+    stack: ['Django 6', 'Django REST Framework', 'Django Channels', 'SimpleJWT', 'ReportLab', 'React 19', 'Vite', 'CSS Modules'],
     team: [TEAM.artem, TEAM.dergo],
     links: { github: 'https://github.com/ttjelky/vector' },
     highlights: [
@@ -430,7 +430,7 @@ export const PROJECTS: Project[] = [
       en: 'Team lead · 50% of the code · design, logo and all technical decisions',
     },
     period: { uk: 'Липень 2026 · 5 днів', en: 'July 2026 · 5 days' },
-    status: { uk: 'Розвивається після турніру', en: 'Evolving after the tournament' },
+    status: { uk: 'Розвивається після турніру', en: 'Still evolving after the tournament' },
     award: TOURNAMENT_FINAL,
     certificates: [
       {
@@ -500,7 +500,7 @@ export const PROJECTS: Project[] = [
         title: { uk: 'Чесна гра й фініш', en: 'Fair play and the finish' },
         text: {
           uk: 'Сервер відсіює пересування на транспорті за швидкістю. На фініші — місце, час на чекпоінтах, подяки учасникам, пройдений маршрут і картинка для сторіс без карти й координат.',
-          en: 'The server filters out travel by vehicle using speed checks. At the finish: your place, checkpoint splits, kudos for teammates, the route you covered and a story picture without the map or coordinates.',
+          en: 'The server filters out travel by vehicle using speed checks. At the finish: your place, checkpoint splits, kudos for the other participants, the route you covered and a story picture without the map or coordinates.',
         },
       },
       {
@@ -702,7 +702,7 @@ export const PROJECTS: Project[] = [
     name: 'Grafit',
     kind: 'site',
     accent: '#ff3b1f',
-    onAccent: '#ffffff',
+    onAccent: '#0b0b0b',
     panel: '#141414',
     dark: true,
     tagline: { uk: 'Сайт студії автодетейлінгу', en: 'A website for a car detailing studio' },
