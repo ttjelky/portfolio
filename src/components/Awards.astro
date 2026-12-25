@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import Lightbox from './Lightbox.astro';
 import { PROJECTS } from '../data/projects';
-import { tv, ui, type Lang } from '../i18n';
+import { langPath, tv, ui, type Lang } from '../i18n';
 import sflCert from '../assets/certificates/tech-camp-3rd.png';
 import manCert from '../assets/certificates/tech-camp-man.png';
 import aiFoundations from '../assets/certificates/ai-foundations.png';
@@ -86,6 +86,7 @@ const widths = ['100%', '64%', '42%', '30%'];
     <div class="awards__more" data-reveal>
       <span class="label">{a.more[lang]}</span>
       <ul>
+        <li><a class="awards__link" href={langPath(lang, 'work/clarity')}>{a.mentorship[lang]}</a></li>
         <li>{a.olympiads[lang]}</li>
         <li>
           {a.courses[lang]}:{' '}

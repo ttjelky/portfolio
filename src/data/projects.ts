@@ -8,8 +8,10 @@ import folioCalendar from '../assets/projects/folio/calendar.jpg';
 import folioArticle from '../assets/projects/folio/article.jpg';
 import folioLog from '../assets/projects/folio/log.jpg';
 import folioProjects from '../assets/projects/folio/projects.jpg';
+import folioWeek from '../assets/projects/folio/week.jpg';
 import folioMDump from '../assets/projects/folio/m-dump.jpg';
 import folioMCalendar from '../assets/projects/folio/m-calendar.jpg';
+import folioMDay from '../assets/projects/folio/m-day.jpg';
 import folioMProjects from '../assets/projects/folio/m-projects.jpg';
 
 import clarityLightChat from '../assets/projects/clarity/light-chat.jpg';
@@ -172,7 +174,7 @@ export const PROJECTS: Project[] = [
     status: { uk: 'У розробці', en: 'In development' },
     inDev: true,
     newest: true,
-    stack: ['React 19', 'TypeScript', 'Vite 8', 'Matter.js', 'Django 6', 'Django REST Framework', 'PostgreSQL', 'Gemini / OpenAI API'],
+    stack: ['React 19', 'TypeScript', 'Vite 8', 'Matter.js', 'Django 6', 'Django REST Framework', 'PostgreSQL', 'Gemini / OpenAI / Claude API', 'Google Calendar API', 'Docker'],
     links: {},
     highlights: [
       {
@@ -183,10 +185,17 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        title: { uk: 'Порівняння лише із собою', en: 'You against your usual self' },
+        title: { uk: 'Порівняння лише із собою', en: 'You against yourself' },
         text: {
-          uk: 'Оцінку рахує формула, а не модель: зусилля множаться на вагу напряму й порівнюються із середнім за 28 днів. Дні відпочинку й хвороби середнє не псують.',
-          en: 'The score comes from a formula, not the model: effort times the weight of its focus area, compared with your 28-day average. Rest and sick days never drag that average down.',
+          uk: 'Оцінку рахує формула, а не модель: зусилля множаться на вагу напряму. День порівнюється з попереднім, тиждень — із минулим, а дні відпочинку й хвороби в порівняння не потрапляють.',
+          en: 'The score comes from a formula, not the model: effort times the weight of its focus area. A day is compared with the one before, a week with the last one, and rest and sick days stay out of it.',
+        },
+      },
+      {
+        title: { uk: 'Є на що озирнутися', en: 'Something to look back on' },
+        text: {
+          uk: 'Тиждень і рік складаються в короткий підсумок: скільки зроблено, який день був найсильнішим, куди пішли сили. А архів можна просто спитати: «Коли я востаннє бігав?»',
+          en: 'A week or a year folds into a short review: how much got done, which day was the strongest, where the effort went. And you can simply ask the archive: “When did I last go running?”',
         },
       },
       {
@@ -203,9 +212,16 @@ export const PROJECTS: Project[] = [
           en: 'Every project gets its own feed of updates, like patch notes in games: added, improved, fixed. Folio keeps its own history in Folio, too.',
         },
       },
+      {
+        title: { uk: 'Записи не губляться', en: 'Nothing you write gets lost' },
+        text: {
+          uk: 'Folio ставиться на телефон як застосунок і відкривається без інтернету, а написане офлайн додається до дня, щойно з’явиться мережа. Увесь щоденник можна завантажити одним файлом і повернути назад.',
+          en: 'Folio installs on a phone like an app and opens without a connection; what you write offline joins the day once you’re back online. The whole journal downloads as one file and can be brought back.',
+        },
+      },
     ],
     stats: [
-      { value: '28', label: { uk: 'днів у твоєму середньому', en: 'days in your average' } },
+      { value: '75', label: { uk: 'тестів бекенду', en: 'backend tests' } },
       { value: '10', label: { uk: 'предметів на столі', en: 'objects on the desk' } },
       { value: '0', label: { uk: 'планів і дедлайнів', en: 'plans and deadlines' } },
     ],
@@ -218,13 +234,14 @@ export const PROJECTS: Project[] = [
       ],
       [
         { src: folioMDump, alt: { uk: 'Головний екран на телефоні', en: 'Main screen on a phone' }, phone: true },
-        { src: folioMCalendar, alt: { uk: 'Календар на телефоні', en: 'Calendar on a phone' }, phone: true },
+        { src: folioMDay, alt: { uk: 'День, відкритий поверх календаря на телефоні', en: 'A day opened over the calendar on a phone' }, phone: true },
         { src: folioMProjects, alt: { uk: 'Проєкти на телефоні', en: 'Projects on a phone' }, phone: true },
       ],
       [
         { src: folioLog, alt: { uk: 'Архів днів із графіком оцінок', en: 'Archive of days with a score chart' } },
         { src: folioProjects, alt: { uk: 'Проєкти з журналом змін', en: 'Projects with a changelog' } },
       ],
+      [{ src: folioWeek, alt: { uk: 'Підсумок тижня поверх календаря', en: 'Week review over the calendar' } }],
     ],
   },
   {
@@ -654,8 +671,8 @@ export const PROJECTS: Project[] = [
       {
         title: { uk: 'Напій у розрізі', en: 'A drink, taken apart' },
         text: {
-          uk: 'Шість шарів — матча, пінка, молоко, лід, сироп — намальовані лише на CSS. Під час прокрутки вони розходяться, а біля кожного з’являється підпис.',
-          en: 'Six layers — matcha, foam, milk, ice, syrup — drawn in CSS alone. As you scroll they drift apart and each one gets its label.',
+          uk: 'Шість шарів — порошок матчі, пінка, матча, молоко, лід і сироп — намальовані лише на CSS. Під час прокрутки вони розходяться, а біля кожного з’являється підпис.',
+          en: 'Six layers — matcha powder, foam, matcha, milk, ice and syrup — drawn in CSS alone. As you scroll they drift apart and each one gets its label.',
         },
       },
       {

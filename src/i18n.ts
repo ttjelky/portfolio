@@ -58,8 +58,8 @@ export const ui = {
       en: 'I build websites for local businesses and my own products: an AI service, a social map, a tournament platform.',
     },
     col2: {
-      uk: '3-тє місце у фіналі Всеукраїнського командного турніру з програмування 2026 — зі 121 команди.',
-      en: '3rd place at the All-Ukrainian Team Programming Tournament 2026 final — out of 121 teams.',
+      uk: '1-ше місце з 20 команд на Tech Youth Mentorship Program і 3-тє зі 121 на Всеукраїнському командному турнірі з програмування 2026.',
+      en: '1st of 20 teams at the Tech Youth Mentorship Program and 3rd of 121 at the All-Ukrainian Team Programming Tournament 2026.',
     },
     cta: { uk: 'Обговорити проєкт', en: 'Start a project' },
   },
@@ -145,6 +145,10 @@ export const ui = {
     certSfl: { uk: 'Сертифікат Star for Life', en: 'Star for Life certificate' },
     certMan: { uk: 'Грамота МАН', en: 'Junior Academy diploma' },
     more: { uk: 'Також', en: 'Also' },
+    mentorship: {
+      uk: '1-ше місце серед 20 команд на Tech Youth Mentorship Program 2026 — з Clarity',
+      en: '1st place out of 20 teams at the Tech Youth Mentorship Program 2026, with Clarity',
+    },
     olympiads: {
       uk: 'Багато років поспіль — призер олімпіад з математики та англійської мови',
       en: 'Prize winner in maths and English olympiads, year after year',
