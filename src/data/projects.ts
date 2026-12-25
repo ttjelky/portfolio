@@ -622,7 +622,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     stats: [
-      { value: '300', label: { uk: 'автоматичних тестів', en: 'automated tests' } },
+      { value: '270+', label: { uk: 'автоматичних тестів', en: 'automated tests' } },
       { value: '8', label: { uk: 'тем за біомами', en: 'biome themes' } },
       { value: 'MIT', label: { uk: 'відкритий код', en: 'open source' } },
     ],

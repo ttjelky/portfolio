@@ -9,24 +9,24 @@
       @page { size: A4; margin: 0; }
       * { box-sizing: border-box; }
       html, body { margin: 0; }
-      body { width: 210mm; padding: 10mm 14mm 7mm; font-family: 'Inter Tight', sans-serif; font-size: 8.8pt; line-height: 1.34; color: #0d0d0c; background: #fff; }
+      body { width: 210mm; padding: 7.5mm 14mm 4.5mm; font-family: 'Inter Tight', sans-serif; font-size: 8.8pt; line-height: 1.34; color: #0d0d0c; background: #fff; }
       a { color: inherit; text-decoration: none; }
-      header { display: grid; grid-template-columns: 1fr auto; gap: 6mm; padding-bottom: 4.5mm; border-bottom: 1.5pt solid #0d0d0c; }
+      header { display: grid; grid-template-columns: 1fr auto; gap: 6mm; padding-bottom: 3.5mm; border-bottom: 1.5pt solid #0d0d0c; }
       h1 { margin: 0; font-weight: 600; font-size: 26pt; letter-spacing: -0.055em; line-height: 1; }
       .role { margin-top: 2.5mm; font-size: 11pt; font-weight: 500; }
       .contacts { text-align: right; font-size: 8.8pt; line-height: 1.6; }
       .contacts b { font-weight: 600; }
       .accent { color: #0b0b0b; }
-      .summary { margin: 3.5mm 0 0; font-size: 9.6pt; line-height: 1.45; }
-      h2 { margin: 3.2mm 0 0.8mm; font-weight: 700; font-size: 8.6pt; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 2.5mm; }
+      .summary { margin: 2.8mm 0 0; font-size: 9.6pt; line-height: 1.45; }
+      h2 { margin: 2.5mm 0 0.6mm; font-weight: 700; font-size: 8.6pt; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 2.5mm; }
       h2::before { content: ''; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #0b0b0b; }
-      .item { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding: 1.3mm 0; border-top: 0.5pt solid #d8d6cf; break-inside: avoid; }
+      .item { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding: 0.95mm 0; border-top: 0.5pt solid #d8d6cf; break-inside: avoid; }
       .item:first-of-type { border-top: 0; }
       .when { color: #64625b; font-size: 8.6pt; }
       .item h3 { margin: 0; font-size: 10.4pt; font-weight: 700; }
       .item h3 span { font-weight: 400; color: #64625b; }
-      .item p { margin: 1mm 0 0; }
-      .item .meta { margin-top: 1mm; font-size: 8.4pt; color: #64625b; }
+      .item p { margin: 0.7mm 0 0; }
+      .item .meta { margin-top: 0.7mm; font-size: 8.4pt; color: #64625b; }
       .award { display: inline-block; margin-top: 1.2mm; padding: 0.4mm 2mm; border-radius: 2mm; background: #c6f135; font-size: 8.4pt; font-weight: 600; }
       .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
       .skills div { display: grid; grid-template-columns: 24mm 1fr; padding: 0.8mm 0; border-top: 0.5pt solid #d8d6cf; }
@@ -92,8 +92,16 @@
         <div class="when">Сер — гру 2026</div>
         <div>
           <h3>WorldLog <span>— паспорт Minecraft-світу</span></h3>
-          <p>Командний щоденник ігрового світу: інтерактивна мапа, хроніка за епохами, вікі з посиланнями, граф зв’язків на D3, вісім тем, 300 тестів. Відкритий код, MIT.</p>
+          <p>Командний щоденник ігрового світу: інтерактивна мапа, хроніка за епохами, вікі з посиланнями, граф зв’язків на D3, вісім тем, 270+ тестів. Відкритий код, MIT.</p>
           <p class="meta">Ідея, розробка, дизайн, логотип і айдентика · Django, DRF, React 19, MUI, TanStack Query, D3</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Гру 2026 — зараз</div>
+        <div>
+          <h3>Folio <span>— to-do list навпаки</span></h3>
+          <p>Кілька речень про день стають статтею, списком зробленого й оцінкою. Календар, підсумки тижня й року, журнали змін для проєктів, робота без інтернету.</p>
+          <p class="meta">Ідея, дизайн і розробка · у розробці · React 19, TypeScript, Django, DRF, PostgreSQL, Docker, LLM API</p>
         </div>
       </div>
       <div class="item">
@@ -181,8 +189,16 @@
         <div class="when">Aug — Dec 2026</div>
         <div>
           <h3>WorldLog <span>— a passport for a Minecraft world</span></h3>
-          <p>A shared journal for a game world: an interactive map, a timeline in eras, a linked wiki, a D3 relationship graph, eight themes, 300 tests. Open source, MIT.</p>
+          <p>A shared journal for a game world: an interactive map, a timeline in eras, a linked wiki, a D3 relationship graph, eight themes, 270+ tests. Open source, MIT.</p>
           <p class="meta">Idea, development, design, logo and identity · Django, DRF, React 19, MUI, TanStack Query, D3</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Dec 2026 — now</div>
+        <div>
+          <h3>Folio <span>— a to-do list in reverse</span></h3>
+          <p>A few sentences about the day become an article, a list of things done and a score. A calendar, week and year reviews, project changelogs, works offline.</p>
+          <p class="meta">Idea, design and development · in progress · React 19, TypeScript, Django, DRF, PostgreSQL, Docker, LLM APIs</p>
         </div>
       </div>
       <div class="item">
