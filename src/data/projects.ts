@@ -175,7 +175,7 @@ export const PROJECTS: Project[] = [
     status: { uk: 'Працює онлайн, розвивається далі', en: 'Live, and still growing' },
     newest: true,
     stack: ['React 19', 'TypeScript', 'Vite 8', 'Matter.js', 'Django 6', 'Django REST Framework', 'PostgreSQL', 'Gemini / OpenAI / Claude API', 'Google Calendar API', 'Docker'],
-    links: { live: 'https://folio-7jkz.onrender.com/' },
+    links: { live: 'https://folio-7jkz.onrender.com/', github: 'https://github.com/ttjelky/Folio' },
     highlights: [
       {
         title: { uk: 'З потоку думок — стаття', en: 'From a brain-dump to an article' },
