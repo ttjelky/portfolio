@@ -3,6 +3,7 @@ import type { L } from '../i18n';
 
 // Скріншоти
 import folioCover from '../assets/projects/folio/cover.jpg';
+import folioLanding from '../assets/projects/folio/landing.jpg';
 import folioDump from '../assets/projects/folio/dump.jpg';
 import folioCalendar from '../assets/projects/folio/calendar.jpg';
 import folioArticle from '../assets/projects/folio/article.jpg';
@@ -166,22 +167,21 @@ export const PROJECTS: Project[] = [
       en: 'A journal of things done. In the evening you write a few messy sentences about your day, and Folio turns them into an article, a list of what you did and a score.',
     },
     context: {
-      uk: 'Списки справ щовечора нагадують про те, чого ти не встиг. Мені хотілося навпаки: щоб день закінчувався доказом, що він минув недарма. Тому у Folio немає планів і дедлайнів, лише те, що вже сталося. Цей кейс росте разом із застосунком: я зараз його роблю.',
-      en: 'Every evening a to-do list reminds you of what you didn’t get to. I wanted the opposite: a day that ends with proof it wasn’t wasted. So Folio has no plans and no deadlines, only what has already happened. This case study grows with the app, which I’m building right now.',
+      uk: 'Списки справ щовечора нагадують про те, чого ти не встиг. Мені хотілося навпаки: щоб день закінчувався доказом, що він минув недарма. Тому у Folio немає планів і дедлайнів, лише те, що вже сталося. Folio вже працює онлайн, і я далі його розвиваю, тож цей кейс росте разом із застосунком.',
+      en: 'Every evening a to-do list reminds you of what you didn’t get to. I wanted the opposite: a day that ends with proof it wasn’t wasted. So Folio has no plans and no deadlines, only what has already happened. Folio is online now and I keep building it, so this case study grows with the app.',
     },
     role: { uk: 'Ідея, дизайн і розробка', en: 'Idea, design and development' },
     period: { uk: 'Грудень 2026 — зараз', en: 'Dec 2026 — now' },
-    status: { uk: 'У розробці', en: 'In development' },
-    inDev: true,
+    status: { uk: 'Працює онлайн, розвивається далі', en: 'Live, and still growing' },
     newest: true,
     stack: ['React 19', 'TypeScript', 'Vite 8', 'Matter.js', 'Django 6', 'Django REST Framework', 'PostgreSQL', 'Gemini / OpenAI / Claude API', 'Google Calendar API', 'Docker'],
-    links: {},
+    links: { live: 'https://folio-7jkz.onrender.com/' },
     highlights: [
       {
         title: { uk: 'З потоку думок — стаття', en: 'From a brain-dump to an article' },
         text: {
-          uk: 'Пишеш як думаєш. Мовна модель дає дню назву, складає статтю й окремо виписує зроблене з оцінкою зусиль. Без ключа до моделі текст розбирає вбудований парсер.',
-          en: 'Write the way you think. A language model names the day, shapes the article and lists what you did with an effort score. With no model key, a built-in parser does the job.',
+          uk: 'Пишеш як думаєш. Мовна модель дає дню назву, складає статтю й окремо виписує зроблене з оцінкою зусиль. Стаття виходить тією мовою, якою написано нотатки. Без ключа до моделі текст розбирає вбудований парсер.',
+          en: 'Write the way you think. A language model names the day, shapes the article and lists what you did with an effort score, in the language of your notes. With no model key, a built-in parser does the job.',
         },
       },
       {
@@ -221,7 +221,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     stats: [
-      { value: '75', label: { uk: 'тестів бекенду', en: 'backend tests' } },
+      { value: '88', label: { uk: 'тестів бекенду', en: 'backend tests' } },
       { value: '10', label: { uk: 'предметів на столі', en: 'objects on the desk' } },
       { value: '0', label: { uk: 'планів і дедлайнів', en: 'plans and deadlines' } },
     ],
@@ -241,6 +241,7 @@ export const PROJECTS: Project[] = [
         { src: folioLog, alt: { uk: 'Архів днів із графіком оцінок', en: 'Archive of days with a score chart' } },
         { src: folioProjects, alt: { uk: 'Проєкти з журналом змін', en: 'Projects with a changelog' } },
       ],
+      [{ src: folioLanding, alt: { uk: 'Перша сторінка: питання «Що ви сьогодні зробили?» і предмети на столі', en: 'The first page: “What did you do today?” over a pile of desk objects' } }],
       [{ src: folioWeek, alt: { uk: 'Підсумок тижня поверх календаря', en: 'Week review over the calendar' } }],
     ],
   },
